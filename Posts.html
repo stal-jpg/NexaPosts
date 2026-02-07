@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaPosts Posts</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="page page--stack">
+        <section class="card">
+            <p class="eyebrow">NexaPosts Feed</p>
+            <h1 class="title">Posts</h1>
+            <p class="subtitle">Scroll the chaos, keep it friendly. Videos, images, and audio are all attachable.</p>
+        </section>
+
+        <section class="layout">
+            <aside class="sidebar card card--section">
+                <h2 class="title">Sidebar</h2>
+                <p class="subtitle">Quick links and status.</p>
+                <div class="sidebar-block">
+                    <p class="sidebar-label">Account</p>
+                    <form id="accountForm" class="account-form">
+                        <label for="accountManual">Or type username</label>
+                        <input id="accountManual" name="accountManual" type="text" placeholder="@username" maxlength="24">
+                        <label for="accountPassword">Password</label>
+                        <input id="accountPassword" name="accountPassword" type="password" autocomplete="current-password">
+                        <div class="account-row">
+                            <button class="cta" type="button" id="loginAccount">Sign in</button>
+                            <button class="cta cta--ghost" type="button" id="logoutAccount">Sign out</button>
+                            <button class="cta cta--ghost" type="button" id="deleteAccount">Delete account</button>
+                        </div>
+                        <div id="deleteConfirm" class="delete-confirm" hidden>
+                            <p>Delete this account? This cannot be undone.</p>
+                            <div class="cta-row">
+                                <button class="cta" type="button" id="confirmDelete">Yes, delete</button>
+                                <button class="cta cta--ghost" type="button" id="cancelDelete">Cancel</button>
+                            </div>
+                        </div>
+                        <label for="newAccount">Create account</label>
+                        <div class="account-row">
+                            <input id="newAccount" name="newAccount" type="text" placeholder="@newuser" maxlength="24">
+                            <button class="cta cta--ghost" type="submit">Create</button>
+                        </div>
+                        <div class="captcha">
+                            <div class="captcha-row">
+                                <span id="captchaText" class="captcha-text"></span>
+                                <button class="cta cta--ghost" type="button" id="refreshCaptcha">Refresh</button>
+                            </div>
+                            <label for="captchaInput">Type the text</label>
+                            <input id="captchaInput" name="captchaInput" type="text" maxlength="8" autocomplete="off">
+                        </div>
+                        <label for="newPassword">New password</label>
+                        <input id="newPassword" name="newPassword" type="password" minlength="6" autocomplete="new-password">
+                        <label for="newPasswordConfirm">Confirm password</label>
+                        <input id="newPasswordConfirm" name="newPasswordConfirm" type="password" minlength="6" autocomplete="new-password">
+                        <label for="ownerSwitch">Owner switch</label>
+                        <div class="account-row">
+                            <input id="ownerSwitch" name="ownerSwitch" type="text" placeholder="secret key" maxlength="120">
+                            <button class="cta cta--ghost" type="button" id="ownerSwitchButton">Enable</button>
+                        </div>
+                        <div id="ownerVerify" class="owner-verify" hidden>
+                            <p>Owner change detected. Enter verification code to keep owner access. DO NOT INTERACT UNLESS ACTIVATED!</p>
+                            <div class="account-row">
+                                <input id="ownerVerifyInput" name="ownerVerifyInput" type="text" placeholder="verification code" maxlength="160">
+                                <button class="cta" type="button" id="ownerVerifyButton">Verify</button>
+                            </div>
+                            <p id="ownerVerifyCountdown" class="owner-verify-countdown"></p>
+                        </div>
+                        <p id="accountStatus" class="account-status"></p>
+                    </form>
+                    <div id="banNotice" class="ban-notice" hidden></div>
+                </div>
+                <div class="sidebar-block" id="banSettings">
+                    <p class="sidebar-label">Ban settings</p>
+                    <div class="ban-settings">
+                        <label for="banRule">Rule #</label>
+                        <select id="banRule" name="banRule">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                        <label for="banDays">Duration (days)</label>
+                        <input id="banDays" name="banDays" type="number" min="0" value="7">
+                        <label for="banHours">Duration (hours)</label>
+                        <input id="banHours" name="banHours" type="number" min="0" max="23" value="0">
+                        <label for="banMinutes">Duration (minutes)</label>
+                        <input id="banMinutes" name="banMinutes" type="number" min="0" max="59" value="0">
+                    </div>
+                    <div class="ban-settings">
+                        <label for="banMultiSelect">Banned accounts</label>
+                        <select id="banMultiSelect" name="banMultiSelect" multiple size="4"></select>
+                        <div class="cta-row">
+                            <button class="cta cta--ghost" type="button" id="banMultiButton">Ban selected</button>
+                            <button class="cta" type="button" id="unbanMultiButton">Unban selected</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-block">
+                    <p class="sidebar-label">Uploads</p>
+                    <div class="pill-row">
+                        <span class="pill">Video</span>
+                        <span class="pill">Image</span>
+                        <span class="pill">Audio</span>
+                    </div>
+                </div>
+                <div class="sidebar-block">
+                    <p class="sidebar-label">Rules</p>
+                    <a class="cta cta--ghost" href="BeAware.html">Read BeAware</a>
+                </div>
+            </aside>
+
+            <section class="feed">
+                <div class="card card--section composer">
+                    <h2 class="title">Create a post</h2>
+                    <form id="postForm" class="composer-form">
+                        <div class="field">
+                            <label for="postUser">Handle</label>
+                            <input id="postUser" name="user" type="text" placeholder="@username" maxlength="24" required>
+                        </div>
+                        <div class="field">
+                            <label for="postTitle">Title</label>
+                            <input id="postTitle" name="title" type="text" placeholder="Short punchy title" maxlength="64" required>
+                        </div>
+                        <div class="field">
+                            <label for="postBody">Body</label>
+                            <textarea id="postBody" name="body" rows="4" maxlength="280" placeholder="Keep it quick, keep it friendly." required></textarea>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="postType">Attachment type</label>
+                                <select id="postType" name="type">
+                                    <option value="Video">Video</option>
+                                    <option value="Image">Image</option>
+                                    <option value="Audio">Audio</option>
+                                    <option value="Text">Text only</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="postFile">Attachment file (optional)</label>
+                                <input id="postFile" name="file" type="file" accept="video/*,image/*,audio/*">
+                            </div>
+                        </div>
+                        <div class="cta-row">
+                            <button class="cta" type="submit">Post it</button>
+                            <button class="cta cta--ghost" type="button" id="clearPosts">Clear all</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card card--section filter-bar">
+                    <div class="filter-group">
+                        <span class="filter-label">Filters</span>
+                        <button class="filter-chip is-active" data-filter="All">All</button>
+                        <button class="filter-chip" data-filter="Video">Video</button>
+                        <button class="filter-chip" data-filter="Image">Image</button>
+                        <button class="filter-chip" data-filter="Audio">Audio</button>
+                        <button class="filter-chip" data-filter="Text">Text</button>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">Sort</span>
+                        <button class="filter-chip is-active" data-sort="newest">Newest</button>
+                        <button class="filter-chip" data-sort="oldest">Oldest</button>
+                    </div>
+                </div>
+                <div id="postsList" class="posts-list"></div>
+            </section>
+        </section>
+    </main>
+    <footer class="footer">NexaPosts beta — posts feed preview.</footer>
+    <script>
+        window.NEXA_SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+        window.NEXA_SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+        window.NEXA_SUPABASE_BUCKET = "nexaposts";
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="javascr.js"></script>
+</body>
+</html>
